@@ -915,9 +915,9 @@
               id="url"
               maxlength="80"
               name="url"
-              type="url"
+              type="text"
               autocomplete="url"
-              placeholder="https://www.ejemplo.com"
+              placeholder="www.ejemplo.com"
             />
           </div>
 
@@ -980,15 +980,24 @@
   </a>
 
   <script>
-    document.querySelector("form").addEventListener("submit", function () {
-      const form = this;
-      const msg = document.getElementById("success-message");
-      setTimeout(function () {
-        form.style.display = "none";
-        msg.style.display = "block";
-        msg.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 800);
-    });
+       document.querySelector("form").addEventListener("submit", function () {
+          const form = this;
+          const websiteField = document.getElementById("url");
+          const website = websiteField.value.trim();
+        
+          // Si se completa sin protocolo, agregar https://
+          if (website && !/^https?:\/\//i.test(website)) {
+            websiteField.value = "https://" + website;
+          }
+        
+          const msg = document.getElementById("success-message");
+        
+          setTimeout(function () {
+            form.style.display = "none";
+            msg.style.display = "block";
+            msg.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 800);
+        });
   </script>
 </body>
 </html>
